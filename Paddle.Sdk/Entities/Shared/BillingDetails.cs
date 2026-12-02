@@ -4,7 +4,7 @@ namespace Paddle.Sdk.Entities.Shared;
 
 public class BillingDetails {
     [JsonPropertyName("payment_terms")]
-    public PaymentTerms PaymentTerms { get; set; }
+    public PaymentTerms? PaymentTerms { get; set; }
 
     [JsonPropertyName("purchase_order_number")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

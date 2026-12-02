@@ -6,9 +6,9 @@ using Paddle.Sdk.Entities.Shared.Values;
 namespace Paddle.Sdk.Entities.Subscriptions;
 
 public class SubscriptionItem {
-    public PaddlePrice Price { get; set; }
+    public required PaddlePrice Price { get; set; }
 
-    public PaddleProduct Product { get; set; }
+    public PaddleProduct? Product { get; set; }
 
     public int Quantity { get; set; }
 

@@ -6,17 +6,17 @@ using Paddle.Sdk.Entities.Shared;
 namespace Paddle.Sdk.Entities.Subscriptions;
 
 public class PaddleSubscription : PaddleBaseEntity {
-    public string Id { get; set; }
+    public required string Id { get; set; }
 
-    public List<SubscriptionItem> Items { get; set; }
+    public List<SubscriptionItem> Items { get; set; } = [];
 
     public new SubscriptionStatus Status { get; set; }
 
     [JsonPropertyName("customer_id")]
-    public string CustomerId { get; set; }
+    public string? CustomerId { get; set; }
 
     [JsonPropertyName("address_id")]
-    public string AddressId { get; set; }
+    public string? AddressId { get; set; }
 
     [JsonPropertyName("business_id")]
     public string? BusinessId { get; set; }
@@ -28,7 +28,7 @@ public class PaddleSubscription : PaddleBaseEntity {
     public CollectingMode CollectionMode { get; set; }
 
     [JsonPropertyName("billing_cycle")]
-    public BillingCycle BillingCycle { get; set; }
+    public BillingCycle? BillingCycle { get; set; }
 
     [JsonPropertyName("started_at")]
     public DateTimeOffset? StartedAt { get; set; }
@@ -46,7 +46,7 @@ public class PaddleSubscription : PaddleBaseEntity {
     public DateTimeOffset? NextBilledAt { get; set; }
 
     [JsonPropertyName("current_billing_period")]
-    public BillingPeriod BillingPeriod { get; set; }
+    public BillingPeriod? BillingPeriod { get; set; }
 
     [JsonPropertyName("next_transaction")]
     public SubscriptionChargeTransactionPreview? NextTransaction { get; set; }

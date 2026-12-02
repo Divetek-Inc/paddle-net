@@ -10,6 +10,7 @@ public static class PaddleServiceExtensions {
 
         services.AddHttpClient<IPaddle, Paddle>((client, serviceProvider) => {
             PaddleOptions options = serviceProvider.GetRequiredService<IOptions<PaddleOptions>>().Value;
+            ArgumentException.ThrowIfNullOrWhiteSpace(options.ApiKey);
             return new Paddle(options.ApiKey, options.Environment, client);
         });
 

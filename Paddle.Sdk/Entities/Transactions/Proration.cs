@@ -1,10 +1,11 @@
+using System.Text.Json.Serialization;
 using Paddle.Sdk.Entities.Shared;
-using Paddle.Sdk.Entities.Subscriptions;
 
 namespace Paddle.Sdk.Entities.Transactions;
 
 public class Proration {
-    public string Rate { get; set; }
+    public required string Rate { get; set; }
 
-    public BillingPeriod BillingPeriod { get; set; }
+    [JsonPropertyName("billing_period")]
+    public required BillingPeriod BillingPeriod { get; set; }
 }

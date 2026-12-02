@@ -48,6 +48,8 @@ public class Paddle : IPaddle, IDisposable {
 
     // Private constructor for shared initialization
     private Paddle(string apiKey, PaddleEnvironment environment, HttpClient httpClient, bool ownsHttpClient, ILogger? logger = null) {
+        ArgumentException.ThrowIfNullOrWhiteSpace(apiKey);
+
         // Initialize properties
         ApiUrl = ApiUrls[environment];
         _httpClient = httpClient;

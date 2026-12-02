@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Paddle.Sdk.Entities.Prices;
 using Paddle.Sdk.Entities.Shared;
@@ -7,7 +8,7 @@ namespace Paddle.Sdk.Dto.Subscriptions;
 
 public class SubscriptionUpdate {
     [JsonPropertyName("items")]
-    public List<SubscriptionItemUpdate> Items { get; set; }
+    public List<SubscriptionItemUpdate>? Items { get; set; }
 
     [JsonPropertyName("customer_id")]
     public string? CustomerId { get; set; }
@@ -34,8 +35,11 @@ public class SubscriptionUpdate {
     public Dictionary<string, object>? CustomData { get; set; }
 
     [JsonPropertyName("proration_billing_mode")]
-    public ProrationBillingMode ProrationBillingMode { get; set; }
+    public ProrationBillingMode? ProrationBillingMode { get; set; }
 
     [JsonPropertyName("on_payment_failure")]
-    public OnPaymentFailure OnPaymentFailure { get; set; }
+    public OnPaymentFailure? OnPaymentFailure { get; set; }
+
+    [JsonPropertyName("scheduled_change")]
+    public JsonElement? ScheduledChange { get; set; }
 }

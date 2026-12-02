@@ -12,26 +12,26 @@ namespace Paddle.Sdk.Entities.Transactions;
 public class PaddleTransaction : PaddleBaseEntity {
     public required string Id { get; set; }
 
-    public List<TransactionItem> Items { get; set; }
+    public List<TransactionItem> Items { get; set; } = [];
 
     public TransactionOrigin Origin { get; set; }
     
     public new TransactionStatus Status { get; set; }
 
-    public TransactionDetails Details { get; set; }
+    public TransactionDetails? Details { get; set; }
 
-    public TransactionCheckout Checkout { get; set; }
+    public TransactionCheckout? Checkout { get; set; }
 
-    public List<Payment> Payments { get; set; }
+    public List<Payment> Payments { get; set; } = [];
 
     [JsonPropertyName("billed_at")]
     public DateTimeOffset? BilledAt { get; set; }
 
     [JsonPropertyName("address_id")]
-    public string AddressId { get; set; }
+    public string? AddressId { get; set; }
 
     [JsonPropertyName("invoice_id")]
-    public string InvoiceId { get; set; }
+    public string? InvoiceId { get; set; }
 
     [JsonPropertyName("revised_at")]
     public DateTimeOffset? RevisedAt { get; set; }
@@ -40,7 +40,7 @@ public class PaddleTransaction : PaddleBaseEntity {
     public string? BusinessId { get; set; }
 
     [JsonPropertyName("customer_id")]
-    public string CustomerId { get; set; }
+    public string? CustomerId { get; set; }
 
     [JsonPropertyName("discount_id")]
     public string? DiscountId { get; set; }
@@ -49,10 +49,10 @@ public class PaddleTransaction : PaddleBaseEntity {
     public required CurrencyCode CurrencyCode { get; set; }
 
     [JsonPropertyName("billing_period")]
-    public BillingPeriod BillingPeriod { get; set; }
+    public BillingPeriod? BillingPeriod { get; set; }
 
     [JsonPropertyName("invoice_number")]
-    public string InvoiceNumber { get; set; }
+    public string? InvoiceNumber { get; set; }
 
     [JsonPropertyName("billing_details")]
     [Description("Details for invoicing. Required if collection_mode is manual.")]

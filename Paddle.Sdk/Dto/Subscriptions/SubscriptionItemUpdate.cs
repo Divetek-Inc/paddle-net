@@ -4,7 +4,7 @@ namespace Paddle.Sdk.Dto.Subscriptions;
 
 public class SubscriptionItemUpdate {
     [JsonPropertyName("price_id")]
-    public string PriceId { get; set; }
+    public required string PriceId { get; set; }
 
     public int? Quantity { get; set; }
 }
